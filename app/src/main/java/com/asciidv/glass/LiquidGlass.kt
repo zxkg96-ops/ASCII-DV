@@ -92,8 +92,12 @@ private fun createBlurEffect(radius: Float): RenderEffect =
     RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP)
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun createLensEffect(shader: RuntimeShader): RenderEffect =
+private fun createLensEffect(shader: RuntimeShader): RenderEffect? = try {
     RenderEffect.createRuntimeShaderEffect(shader, "content")
+} catch (e: Throwable) {
+    // A shader that the driver refuses to compile must not take the app down.
+    null
+}
 
 /**
  * Builds a [Modifier] that turns the content behind it into a glass surface.
@@ -116,7 +120,12 @@ fun Modifier.liquidGlass(
     // surfaces sharing one would fight over the values.
     val shader = remember {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            RuntimeShader(GLASS_SHADER_SOURCE)
+            try {
+                RuntimeShader(GLASS_SHADER_SOURCE)
+            } catch (e: Throwable) {
+                // No AGSL support on this driver: fall back to the blur tier.
+                null
+            }
         } else {
             null
         }
@@ -130,7 +139,11 @@ fun Modifier.liquidGlass(
                 val blur = createBlurEffect(blurPx)
                 @Suppress("NewApi")
                 val lens = createLensEffect(shader)
-                RenderEffect.createChainEffect(blur, lens)
+                if (lens == null) {
+                    blur
+                } else {
+                    RenderEffect.createChainEffect(blur, lens)
+                }
             }
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
