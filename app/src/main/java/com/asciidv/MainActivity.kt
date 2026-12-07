@@ -4,17 +4,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.asciidv.ui.theme.AsciiDVTheme
-import com.asciidv.ui.navigation.AppNavigation
+import com.asciidv.ui.navigation.GlassAppShell
+import com.asciidv.ui.theme.AsciiDVGlassTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
+        super.onCreate(savedInstanceState)
         setContent {
-            AsciiDVTheme {
-                AppNavigation()
+            AsciiDVGlassTheme {
+                GlassAppShell()
             }
         }
     }
