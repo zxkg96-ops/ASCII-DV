@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.asciidv.glass.GlassParams
 import com.asciidv.glass.GlassSurface
-import com.asciidv.ui.theme.HigText
+import com.asciidv.ui.theme.AppleText
 import com.asciidv.ui.theme.LocalAppleColors
 
 /**
@@ -107,7 +107,7 @@ fun GlassButton(
                     )
                 }
                 if (text != null) {
-                    Text(text = text, style = HigText.headline, color = contentColor)
+                    Text(text = text, style = AppleText.headline, color = contentColor)
                 }
             }
         }
@@ -135,7 +135,6 @@ fun GlassSearchField(
         cornerRadius = 10.dp,
         params = GlassParams(
             blurRadius = 10.dp,
-            cornerRadius = 10.dp,
             bevelWidth = 14.dp,
             refraction = 10.dp,
             tint = colors.label,
@@ -161,7 +160,7 @@ fun GlassSearchField(
                 if (value.isEmpty()) {
                     Text(
                         text = placeholder,
-                        style = HigText.callout,
+                        style = AppleText.callout,
                         color = colors.secondaryLabel,
                     )
                 }
@@ -169,7 +168,7 @@ fun GlassSearchField(
                     value = value,
                     onValueChange = onValueChange,
                     singleLine = true,
-                    textStyle = HigText.callout.copy(color = colors.label),
+                    textStyle = AppleText.callout.copy(color = colors.label),
                     cursorBrush = SolidColor(colors.accent),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -197,7 +196,7 @@ fun InsetGroupedSection(
     Column(modifier.fillMaxWidth()) {
         Text(
             text = title,
-            style = HigText.sectionHeader,
+            style = AppleText.sectionHeader,
             color = colors.secondaryLabel,
             modifier = Modifier
                 .padding(start = headerInset, end = 16.dp, bottom = 6.dp),
@@ -213,7 +212,7 @@ fun InsetGroupedSection(
         if (footer != null) {
             Text(
                 text = footer,
-                style = HigText.footnote,
+                style = AppleText.footnote,
                 color = colors.secondaryLabel,
                 modifier = Modifier
                     .padding(start = headerInset, end = 16.dp, top = 6.dp),
@@ -282,7 +281,7 @@ fun InsetRow(
             }
             Text(
                 text = title,
-                style = HigText.body,
+                style = AppleText.body,
                 color = colors.label,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -290,7 +289,7 @@ fun InsetRow(
             )
             if (value != null) {
                 Spacer(Modifier.width(8.dp))
-                Text(text = value, style = HigText.body, color = colors.secondaryLabel)
+                Text(text = value, style = AppleText.body, color = colors.secondaryLabel)
             }
             if (trailing != null) {
                 Spacer(Modifier.width(8.dp))

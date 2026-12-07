@@ -36,7 +36,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.unit.dp
 import com.asciidv.glass.GlassParams
 import com.asciidv.glass.GlassSurface
-import com.asciidv.ui.theme.HigText
+import com.asciidv.ui.theme.AppleText
 import com.asciidv.ui.theme.LocalAppleColors
 
 data class GlassTab(
@@ -71,7 +71,6 @@ fun GlassTabBar(
             cornerRadius = 26.dp,
             params = GlassParams(
                 blurRadius = 18.dp,
-                cornerRadius = 26.dp,
                 bevelWidth = 22.dp,
                 refraction = 20.dp,
                 tint = colors.label,
@@ -140,7 +139,7 @@ private fun GlassTabItem(
         )
         Text(
             text = tab.label,
-            style = HigText.caption2,
+            style = AppleText.caption2,
             color = if (selected) colors.accent else colors.secondaryLabel,
         )
     }
@@ -194,7 +193,7 @@ fun GlassNavigationBar(
                 if (alpha > 0.01f) {
                     Text(
                         text = title,
-                        style = HigText.headline,
+                        style = AppleText.headline,
                         color = colors.label,
                     )
                 }
@@ -232,7 +231,6 @@ fun GlassIconButton(
         icon = icon,
         params = GlassParams(
             blurRadius = 12.dp,
-            cornerRadius = size / 2,
             bevelWidth = 16.dp,
             refraction = 16.dp,
             tint = LocalAppleColors.current.label,

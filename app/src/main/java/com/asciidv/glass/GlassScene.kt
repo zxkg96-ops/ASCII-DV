@@ -58,11 +58,7 @@ fun GlassScene(
                 .onGloballyPositioned { state.origin = it.positionInRoot() }
                 .drawWithContent {
                     // Record the background into a layer...
-                    backdrop.record(
-                        density = this@drawWithContent.density,
-                        layoutDirection = this@drawWithContent.layoutDirection,
-                        size = this@drawWithContent.size,
-                    ) {
+                    backdrop.record {
                         this@drawWithContent.drawContent()
                     }
                     // ...and draw that layer back, so nothing changes visually.
