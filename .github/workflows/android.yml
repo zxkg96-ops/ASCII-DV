@@ -19,18 +19,18 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Inspect Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls -la "$ANDROID_HOME" || true
-          ls -la "$ANDROID_HOME/cmdline-tools" || true
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
-          ls "$ANDROID_HOME/licenses" || true
-
       - name: Build APK
+        env:
+          JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace --console=plain 2>&1 | tee build.log
+
+      - name: Show errors
+        if: failure()
+        run: |
+          grep -nE "^e: |What went wrong|error:" -A4 build.log | head -80 || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
