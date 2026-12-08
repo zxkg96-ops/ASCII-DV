@@ -170,16 +170,15 @@ fun LiquidGlassTheme(
     val colors = if (darkTheme) DarkAppleColors else LightAppleColors
 
     val materialScheme = if (darkTheme) {
+        // Only the parameters that are not deprecated in Material 3 are
+        // passed here: the app uses its own palette (LocalAppleColors), the
+        // Material scheme is only there for the Material components.
         darkColorScheme(
             primary = colors.accent,
             onPrimary = Color.White,
             secondary = colors.secondaryLabel,
-            background = colors.background,
-            onBackground = colors.label,
             surface = colors.elevatedBackground,
             onSurface = colors.label,
-            surfaceVariant = colors.secondaryBackground,
-            onSurfaceVariant = colors.secondaryLabel,
             outline = colors.separator,
             error = colors.red,
         )
@@ -188,12 +187,8 @@ fun LiquidGlassTheme(
             primary = colors.accent,
             onPrimary = Color.White,
             secondary = colors.secondaryLabel,
-            background = colors.background,
-            onBackground = colors.label,
             surface = colors.elevatedBackground,
             onSurface = colors.label,
-            surfaceVariant = colors.secondaryBackground,
-            onSurfaceVariant = colors.secondaryLabel,
             outline = colors.separator,
             error = colors.red,
         )

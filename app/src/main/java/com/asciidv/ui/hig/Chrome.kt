@@ -121,7 +121,7 @@ private fun GlassTabItem(
 
     Column(
         modifier = modifier
-            .clickable(indication = null, onClick = onClick)
+            .clickable(onClick = onClick)
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),

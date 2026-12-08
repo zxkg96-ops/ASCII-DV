@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.ui.graphics.ExperimentalGraphicsApi::class)
+
 package com.asciidv.glass
 
 import androidx.compose.foundation.layout.Box

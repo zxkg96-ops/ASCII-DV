@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.ui.graphics.ExperimentalGraphicsApi::class)
+
 package com.asciidv.glass
 
 import android.graphics.RenderEffect
@@ -142,7 +144,11 @@ fun Modifier.liquidGlass(
                 if (lens == null) {
                     blur
                 } else {
-                    RenderEffect.createChainEffect(blur, lens)
+                    // createChainEffect(outer, inner): the inner effect is
+                    // evaluated first and its result is the source of the
+                    // outer one. The blur has to run before the lens, so the
+                    // lens is the outer effect and samples the blurred image.
+                    RenderEffect.createChainEffect(lens, blur)
                 }
             }
 
